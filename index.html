@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      // Configuración de Tailwind simplificada para respetar estrictamente DESIGN.md
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+                brand: {
+                    purple: '#4B208B',
+                    cyan: '#00AEEF',
+                    yellow: '#FFC415',
+                    red: '#9E1B46',
+                    gray: '#F3F3F4',
+                    dark: '#1a1c1c'
+                }
+            },
+            fontFamily: {
+                sans: ['Lexend', 'sans-serif'], // Fuente por defecto para cuerpos
+                display: ['Space Grotesk', 'sans-serif'] // Fuente para títulos
+            }
+          }
+        }
+      }
+    </script>
+<style>
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(75, 32, 139, 0.1);
+      }
+      .voice-pulse {
+        box-shadow: 0 0 0 0 rgba(0, 174, 239, 0.7);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 174, 239, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(0, 174, 239, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 174, 239, 0); }
+      }
+      html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-[#f9f9f9] text-brand-dark font-sans selection:bg-brand-cyan selection:text-white">
+
+<nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md font-display text-base font-medium docked full-width top-0 sticky border-b border-brand-purple/10 shadow-sm z-40">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black tracking-tighter text-brand-purple dark:text-white">EduTech</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-brand-cyan border-b-2 border-brand-cyan pb-1 hover:text-brand-cyan transition-colors duration-200" href="#">Inicio</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-brand-cyan transition-colors duration-200" href="#plataforma-aprendizaje">Cursos</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-brand-cyan transition-colors duration-200" href="#nueva-tecnologia">Nosotros</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-brand-cyan transition-colors duration-200" href="#tutor-voz">Don Quijote [Voz]</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-brand-cyan transition-colors duration-200 cursor-pointer" onclick="openModal()">Contacto</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden lg:block text-brand-purple font-bold px-4 py-2 hover:opacity-80 transition-all">Iniciar Sesión</button>
+<span class="material-symbols-outlined text-brand-purple text-2xl cursor-pointer">account_circle</span>
+</div>
+</div>
+</nav>
+
+<header class="relative w-full pt-20 pb-32 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-cyan/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+<div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-purple/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4"></div>
+</div>
+<div class="max-w-7xl mx-auto px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-cyan/10 text-brand-cyan text-xs font-bold tracking-wider uppercase font-sans">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                    Educación del Futuro
+                </div>
+<h1 class="font-display text-5xl md:text-6xl text-brand-purple font-bold leading-tight">
+                    Transformando la educación con <span class="text-brand-cyan">inteligencia artificial</span>
+</h1>
+<p class="font-sans text-lg text-slate-600 max-w-xl">
+                    Descubre una nueva forma de aprender con itinerarios personalizados, tecnología de vanguardia y el primer tutor de voz inteligente inspirado en los grandes clásicos.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button onclick="document.getElementById('plataforma-aprendizaje').scrollIntoView({behavior: 'smooth'})" class="bg-brand-cyan text-white px-8 py-4 rounded-xl font-sans font-bold shadow-lg shadow-brand-cyan/20 hover:scale-[1.02] transition-transform flex items-center gap-2">
+                        Explorar Cursos
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button onclick="document.getElementById('tutor-voz').scrollIntoView({behavior: 'smooth'})" class="border-2 border-brand-purple text-brand-purple px-8 py-4 rounded-xl font-sans font-bold hover:bg-brand-purple/5 transition-colors">
+                        Ver Demo
+                    </button>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-3xl overflow-hidden shadow-2xl relative border border-slate-100">
+<img alt="Aprendizaje Acelerado" class="w-full h-full object-cover" src="aprendizaje.gif"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-purple/20 to-transparent"></div>
+</div>
+<div class="absolute -bottom-8 -left-8 glass-card p-6 rounded-2xl shadow-xl max-w-[240px]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full bg-brand-yellow flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-purple font-bold">bolt</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 font-sans">Aprendizaje</p>
+<p class="text-sm font-bold text-brand-purple font-sans">Acelerado</p>
+</div>
+</div>
+<div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-brand-cyan to-brand-purple h-full w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="nueva-tecnologia" class="py-24 bg-white">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<h2 class="font-display text-4xl text-brand-purple font-bold mb-4">Nuestra Tecnología</h2>
+<div class="h-1.5 w-24 bg-brand-cyan mx-auto rounded-full"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="glass-card p-8 rounded-3xl hover:border-brand-cyan transition-colors group">
+<span class="material-symbols-outlined text-4xl text-brand-cyan mb-6 group-hover:scale-110 transition-transform block">psychology</span>
+<h3 class="font-display text-2xl text-brand-purple font-bold mb-3">IA Adaptativa</h3>
+<p class="font-sans text-slate-600">
+                        Nuestros algoritmos ajustan el contenido en tiempo real según el progreso y estilo de aprendizaje de cada estudiante.
+                    </p>
+</div>
+<div class="glass-card p-8 rounded-3xl hover:border-brand-cyan transition-colors group">
+<span class="material-symbols-outlined text-4xl text-brand-cyan mb-6 group-hover:scale-110 transition-transform block">data_exploration</span>
+<h3 class="font-display text-2xl text-brand-purple font-bold mb-3">Analítica Predictiva</h3>
+<p class="font-sans text-slate-600">
+                        Predecimos brechas de conocimiento antes de que ocurran, permitiendo una intervención pedagógica proactiva.
+                    </p>
+</div>
+<div class="glass-card p-8 rounded-3xl hover:border-brand-cyan transition-colors group">
+<span class="material-symbols-outlined text-4xl text-brand-cyan mb-6 group-hover:scale-110 transition-transform block">cloud_done</span>
+<h3 class="font-display text-2xl text-brand-purple font-bold mb-3">Nube Escalable</h3>
+<p class="font-sans text-slate-600">
+                        Infraestructura robusta que garantiza un acceso fluido desde cualquier lugar del mundo, sin interrupciones.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tutor-voz" class="py-24 bg-brand-purple overflow-hidden relative">
+<div class="absolute inset-0 opacity-10">
+<div class="grid grid-cols-12 h-full w-full">
+<div class="border-r border-white/20 h-full"></div>
+<div class="border-r border-white/20 h-full"></div>
+<div class="border-r border-white/20 h-full"></div>
+<div class="border-r border-white/20 h-full"></div>
+<div class="border-r border-white/20 h-full"></div>
+<div class="border-r border-white/20 h-full"></div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="relative flex justify-center">
+<div class="w-64 h-64 rounded-full bg-white/5 backdrop-blur-3xl flex items-center justify-center voice-pulse cursor-pointer hover:scale-105 transition-transform" onclick="playVideo()" ontouchstart="playVideo()">
+<div class="w-48 h-48 rounded-full bg-gradient-to-br from-brand-cyan to-[#2A0F54] flex items-center justify-center p-4">
+<img alt="Don Quijote Tutor" class="w-full h-full object-cover rounded-full border-4 border-brand-cyan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4dwgQXKFTdZVV7oeEHW4Xl_C2Cnqawosl3iN0ciCLZ9dLKzfpDUkm0R_aZwfoYKNgnI9qBV2dGs1TAqMyl8YgB-621YSacYHkQNZLAZtBx5C--nw5nyIPGLx9P9OLuzMYDCqZIg7Q2RrJFsXA_VdS49Q4RaQ-AZMjLmQQpg6rSWRU4ReNBflzY6xCB68fNfA0F2jg7ng_kLsdqGb7yZ5QFTz3UhMIYMGF42ph_ZiNAmhEZ8YDBGo36XIWl2R9T2-yCnilYYh0uUau"/>
+</div>
+</div>
+<div class="absolute bottom-[-20px] flex items-end gap-1 h-12">
+<div class="w-1 bg-brand-cyan h-[40%] rounded-full"></div>
+<div class="w-1 bg-white h-[80%] rounded-full"></div>
+<div class="w-1 bg-brand-cyan h-[60%] rounded-full"></div>
+<div class="w-1 bg-white h-[100%] rounded-full"></div>
+<div class="w-1 bg-brand-cyan h-[70%] rounded-full"></div>
+<div class="w-1 bg-white h-[50%] rounded-full"></div>
+</div>
+</div>
+<div class="text-white space-y-6">
+<div class="inline-block px-4 py-1 rounded-full bg-brand-yellow text-[#312300] text-xs font-bold font-sans">EXCLUSIVO</div>
+<h2 class="font-display text-5xl font-bold">Don Quijote: Tu tutor de voz inteligente</h2>
+<p class="font-sans text-lg opacity-90">
+                        Interactúa por voz con nuestra IA avanzada que adopta la sabiduría y elocuencia del Caballero de la Triste Figura para guiarte en tus lecciones. Resuelve dudas, practica idiomas y sumérgete en el conocimiento con una personalidad única.
+                    </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/10 p-4 rounded-xl backdrop-blur-md">
+<span class="material-symbols-outlined text-brand-cyan">mic</span>
+<p class="font-bold mt-2 font-sans">Reconocimiento Natural</p>
+</div>
+<div class="bg-white/10 p-4 rounded-xl backdrop-blur-md">
+<span class="material-symbols-outlined text-brand-cyan">record_voice_over</span>
+<p class="font-bold mt-2 font-sans">Síntesis Emotiva</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="plataforma-aprendizaje" class="py-24 bg-[#f9f9f9]">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+<div class="max-w-2xl">
+<h2 class="font-display text-4xl text-brand-purple font-bold mb-4">Plataforma de Aprendizaje</h2>
+<p class="font-sans text-slate-600">
+                        Un ecosistema completo diseñado para maximizar la retención y el compromiso del estudiante a través de interfaces intuitivas y gamificación.
+                    </p>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined p-2 rounded-full border border-slate-300 cursor-pointer hover:bg-slate-200 text-slate-500">chevron_left</span>
+<span class="material-symbols-outlined p-2 rounded-full border border-brand-purple bg-brand-purple text-white cursor-pointer">chevron_right</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-3xl h-[500px]">
+<img alt="Plataforma Pro" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvAZdxBes8x4DIYmFn1lzZiXvMrcGnsM3Ds94l0NYcI6OZ5W2S5l1WqNdF2u_ZPebsigcVa5hgPOEaXm9qY92BpnGPKYpns8OWexCJeiAUW2x1Y9NKwcTQgMc2FF8Y2HuAdyfuVM2vRNmneXgouT-ma3tdwQXccNfd8CoGFUzzKrOjSKX2mYqYtj8QXa08xASrI5ooWDq6jNmzHEhyV4kdVZMEux1KApcgVx68Q538rYqYUVj_NslajqtiD9p7iFh3tmd_6sdsZPhD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-3 py-1 bg-brand-cyan text-white rounded-full text-xs font-bold font-sans">NUEVO</span>
+</div>
+<h4 class="text-white font-display text-3xl font-bold mb-2">Panel Central de Progreso</h4>
+<p class="text-white/80 font-sans">Visualiza tus logros y próximos objetivos con claridad cristalina.</p>
+</div>
+</div>
+<div class="bg-brand-gray p-8 rounded-3xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-brand-purple text-3xl">workspace_premium</span>
+<div>
+<h4 class="font-display text-xl text-brand-purple font-bold mt-4">Logros y Medallas</h4>
+<p class="font-sans text-sm text-slate-500 mt-2">Gana insignias por cada hito alcanzado en tu camino.</p>
+</div>
+</div>
+<div class="bg-brand-cyan/10 p-8 rounded-3xl flex flex-col justify-between border border-brand-cyan/20">
+<span class="material-symbols-outlined text-brand-cyan text-3xl">groups</span>
+<div>
+<h4 class="font-display text-xl text-brand-cyan font-bold mt-4">Comunidad Global</h4>
+<p class="font-sans text-sm text-slate-600 mt-2">Conecta con miles de estudiantes en foros especializados.</p>
+</div>
+</div>
+<div class="md:col-span-2 glass-card p-8 rounded-3xl border-2 border-brand-yellow/30 flex items-center gap-8 bg-[#FFFDF5]">
+<div class="hidden sm:block w-24 h-24 rounded-2xl bg-brand-yellow/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-4xl text-[#D9A000]">quiz</span>
+</div>
+<div>
+<h4 class="font-display text-2xl text-brand-purple font-bold mb-2">Quizzes Dinámicos</h4>
+<p class="font-sans text-slate-600">Evaluaciones que aprenden de tus errores para fortalecer tus puntos débiles.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="bg-white border-t border-slate-200 font-sans text-sm">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 max-w-7xl mx-auto gap-8">
+<div class="flex flex-col gap-4 items-center md:items-start">
+<div class="text-lg font-display font-bold text-brand-purple">EduTech</div>
+<p class="text-slate-500 text-center md:text-left max-w-xs">
+                    Liderando la revolución educativa a través de la inteligencia artificial y el compromiso con el estudiante.
+                </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-brand-cyan">alternate_email</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-brand-cyan">language</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-brand-cyan">share</span>
+</div>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<div class="flex flex-col gap-3">
+<span class="font-bold text-brand-purple">Recursos</span>
+<a class="text-slate-500 hover:text-brand-cyan underline" href="#">Cursos</a>
+<a class="text-slate-500 hover:text-brand-cyan underline" href="#">Tecnología</a>
+<a class="text-slate-500 hover:text-brand-cyan underline" href="#">Don Quijote IA</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-bold text-brand-purple">Legal</span>
+<a class="text-slate-500 hover:text-brand-cyan underline" href="#">Aviso Legal</a>
+<a class="text-slate-500 hover:text-brand-cyan underline" href="#">Privacidad</a>
+<a class="text-slate-500 hover:text-brand-cyan underline" href="#">Cookies</a>
+<a class="text-slate-500 hover:text-brand-cyan underline" href="#">Contacto</a>
+</div>
+</div>
+<div class="text-slate-500 text-center md:text-right">
+<p>© 2026 EduTech. Todos los derechos reservados.</p>
+<p class="mt-2 text-xs">Hecho con pasión por la educación.</p>
+</div>
+</div>
+</footer>
+
+<div id="contactModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl overflow-hidden w-full max-w-lg relative shadow-2xl">
+        <button onclick="closeModal()" class="absolute top-4 right-4 z-10 text-slate-500 hover:text-slate-800 bg-slate-100 rounded-full p-1"><span class="material-symbols-outlined">close</span></button>
+        <div class="p-6 border-b border-slate-100">
+            <h3 class="text-2xl font-display font-bold text-brand-purple">Contacto</h3>
+        </div>
+        <div class="h-[520px] w-full">
+            <iframe class="w-full h-full" srcdoc='
+                <html lang="es">
+                <head>
+                    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+                    <script src="https://cdn.tailwindcss.com"></script>
+                    <style>body { font-family: "Lexend", sans-serif; }</style>
+                </head>
+                <body class="p-6 bg-transparent">
+                    <form class="space-y-4">
+                        <div><label class="block text-sm font-medium mb-1 text-slate-700">Nombre completo *</label><input type="text" required class="w-full border border-slate-300 rounded-lg p-2 focus:ring-[#00AEEF] focus:border-[#00AEEF] outline-none"></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-sm font-medium mb-1 text-slate-700">RUT *</label><input type="text" required class="w-full border border-slate-300 rounded-lg p-2 focus:ring-[#00AEEF] outline-none"></div>
+                            <div><label class="block text-sm font-medium mb-1 text-slate-700">Teléfono *</label><input type="tel" required class="w-full border border-slate-300 rounded-lg p-2 focus:ring-[#00AEEF] outline-none"></div>
+                        </div>
+                        <div><label class="block text-sm font-medium mb-1 text-slate-700">eMail *</label><input type="email" required class="w-full border border-slate-300 rounded-lg p-2 focus:ring-[#00AEEF] outline-none"></div>
+                        <div><label class="block text-sm font-medium mb-1 text-slate-700">Motivo *</label><textarea required class="w-full border border-slate-300 rounded-lg p-2 h-20 focus:ring-[#00AEEF] outline-none"></textarea></div>
+                        <button type="submit" class="w-full bg-[#00AEEF] hover:bg-[#008CBE] transition-colors text-white font-bold py-3 rounded-lg">Enviar Mensaje</button>
+                    </form>
+                </body>
+                </html>
+            '></iframe>
+        </div>
+    </div>
+</div>
+
+<div id="videoModal" class="hidden fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden border border-white/20 shadow-2xl shadow-brand-purple/50">
+        <button onclick="closeVideo()" class="absolute top-4 right-4 z-10 bg-black/50 hover:bg-white/20 transition-colors rounded-full p-2 text-white flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+        <iframe id="dq-iframe" class="w-full h-full" allow="autoplay; fullscreen"></iframe>
+    </div>
+</div>
+
+<div class="fixed bottom-8 right-8 z-[90] group">
+    <div class="absolute inset-0 bg-brand-cyan rounded-full animate-ping opacity-50"></div>
+    <button class="relative bg-gradient-to-r from-brand-purple to-brand-cyan text-white p-4 rounded-full shadow-[0_10px_25px_rgba(75,32,139,0.5)] hover:scale-110 transition-transform flex items-center justify-center" onmouseover="playAudio()" ontouchstart="playAudio()">
+        <span class="material-symbols-outlined text-3xl">mic</span>
+    </button>
+    <audio id="isabela-audio" src="isabela.mp3" preload="auto"></audio>
+</div>
+
+<script>
+    // Control Modal Contacto
+    function openModal() {
+        document.getElementById('contactModal').classList.remove('hidden');
+    }
+    function closeModal() {
+        document.getElementById('contactModal').classList.add('hidden');
+    }
+
+    // Control Video Don Quijote
+    function playVideo() {
+        document.getElementById('videoModal').classList.remove('hidden');
+        document.getElementById('dq-iframe').src = "don-quijote.mp4"; // Inyecta y reproduce
+    }
+    function closeVideo() {
+        document.getElementById('videoModal').classList.add('hidden');
+        document.getElementById('dq-iframe').src = ""; // Limpia el iframe para detener el video
+    }
+
+    // Control Agente de Voz (Isabela)
+    function playAudio() {
+        const audio = document.getElementById('isabela-audio');
+        if (audio.paused) {
+            audio.play().catch(e => console.log("La reproducción automática requiere interacción del usuario previa:", e));
+        }
+    }
+</script>
+
+</body>
+</html>
